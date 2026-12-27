@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QNote">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eceff5">
+<meta name="robots" content="noindex">
+<title>QNote</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<script>
+var QNOTE_SRC = './', QNOTE_IPAD = true, qBan = null;
+function QNOTE_BAN(b) { qBan = b; }
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
+</script>
+<script src="ban.js"></script>
+<script>
+(function () {
+  var L = window.localStorage, luu = null;
+  try { luu = JSON.parse(L.getItem('qnote-ban')); } catch (e) {}
+  function bo() { L.setItem('qnote-hong', luu.v); L.removeItem('qnote-ban'); L.removeItem('qnote-thu'); }
+  if (luu && L.getItem('qnote-thu') === String(luu.v)) { bo(); luu = null; }
+  if (luu && qBan && qBan.v >= luu.v) { L.removeItem('qnote-ban'); luu = null; }
+  var b = luu || qBan, xong = false;
+  if (luu) L.setItem('qnote-thu', luu.v);
+  window.QNOTE = { v: b.v, ten: b.ten };
+  window.QNOTE_OK = function () { xong = true; L.removeItem('qnote-thu'); };
+  addEventListener('error', function () { if (!xong && luu) { bo(); location.reload(); } });
+  var s = document.createElement('style'); s.textContent = b.css; document.head.append(s);
+  document.body.innerHTML = b.html;
+  var j = document.createElement('script'); j.textContent = b.js; document.body.append(j);
+})();
+</script>
+</body>
+</html>
